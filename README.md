@@ -34,16 +34,48 @@ could not read SaltyNX's settings, so it never switched on.
 
 ## Install
 
-Tested on: Super Smash Bros. Ultimate 13.0.5 · Switch firmware 23.5.0 · Atmosphère 1.12.2
+[v0.1.0](https://git.syntaxbyexample.com/intpa/ssbu-refresh-clock/releases/tag/v0.1.0) (2026-10-31) corrects fast match timers for docked Erista Switch players using 120 Hz output at 60 FPS.
 
-Copy `libssbu_refresh_clock.nro` from the
-[v0.1.0 release](https://git.syntaxbyexample.com/intpa/ssbu-refresh-clock/releases/tag/v0.1.0)
-to `sd:/atmosphere/contents/01006A800016E000/romfs/skyline/plugins/`, after
-checking it against the release's `SHA256SUMS.txt`. It needs Skyline and an
-already configured 120 Hz / 60 FPS setup; it was developed against SaltyNX
-2.1.2 and FPSLocker 3.5.0. Fully exit and relaunch Smash after copying. To
-undo it, delete the file. Flags, the status file and the open checks:
-[docs/CONSOLE.md](docs/CONSOLE.md).
+### What you need
+
+| Thing | Upstream | Our fork | What the fork changes |
+|---|---|---|---|
+| Switch firmware | 23.5.0 | — | — |
+| Super Smash Bros. Ultimate | 13.0.5 | — | — |
+| Atmosphère | [1.12.2](https://github.com/Atmosphere-NX/Atmosphere/releases/latest) | [intpa/atmosphere-ro-cleanup-p1](https://git.syntaxbyexample.com/intpa/atmosphere-ro-cleanup-p1) | Frees resources after a module fails to load. |
+| Skyline | [latest](https://github.com/skyline-dev/skyline/releases/latest) | [intpa/skyline](https://git.syntaxbyexample.com/intpa/skyline) | Protects the log queue when threads write together. |
+| SaltyNX | [2.1.2](https://github.com/masagrator/SaltyNX/releases/latest) | [intpa/SaltyNX](https://git.syntaxbyexample.com/intpa/SaltyNX) | Remembers display preferences per monitor. |
+| FPSLocker | [3.5.0](https://github.com/masagrator/FPSLocker/releases/latest) | [intpa/FPSLocker](https://git.syntaxbyexample.com/intpa/FPSLocker) | Remembers preferred refresh rates per monitor. |
+
+### What to copy
+
+1. Fully close Smash. Set up docked 120 Hz output and a 60 FPS cap first.
+2. Download [ssbu-refresh-clock-v0.1.0-sd.zip](https://git.syntaxbyexample.com/intpa/ssbu-refresh-clock/releases/download/v0.1.0/ssbu-refresh-clock-v0.1.0-sd.zip) and unzip it on your computer. Copy its `atmosphere` folder to the SD root, merging folders. Keep `README.txt` on your computer.
+3. Check that the plugin landed at `sd:/atmosphere/contents/01006A800016E000/romfs/skyline/plugins/libssbu_refresh_clock.nro`. The separate [libssbu_refresh_clock.nro](https://git.syntaxbyexample.com/intpa/ssbu-refresh-clock/releases/download/v0.1.0/libssbu_refresh_clock.nro) is the same plugin for manual installation at that path.
+4. Keep `manifest.json` and `SHA256SUMS.txt` on your computer. Relaunch Smash.
+
+**Update** — Close Smash and replace the existing `libssbu_refresh_clock.nro` at the same path. Keep other plugins.
+
+**Uninstall** — Close Smash, remove `libssbu_refresh_clock.nro` from that path and relaunch.
+
+### What changed
+
+| Change | Details |
+|---|---|
+| Reads the existing SaltyNX settings so the clock correction can activate. | [Guide](https://git.syntaxbyexample.com/intpa/ssbu-refresh-clock/src/tag/v0.1.0/docs/DESIGN.md) |
+| Reduces plugin memory use from 468 KiB to 64 KiB. | [Guide](https://git.syntaxbyexample.com/intpa/ssbu-refresh-clock/src/tag/v0.1.0/CHANGELOG.md) |
+
+### Tested on
+
+| Feature | Hardware | Eden |
+|---|---|---|
+| Clock correction active at 120 Hz / 60 FPS | Yes | Not applicable |
+| Smaller plugin memory footprint | Not applicable (build measurement) | Not applicable (build measurement) |
+| Offline match with correction inactive | No recorded test | Yes |
+
+### Known limits
+
+Game speed on this release has no stopwatch measurement. Frame times and input latency remain unmeasured. Eden lacks SaltyNX. [Details](https://git.syntaxbyexample.com/intpa/ssbu-refresh-clock/src/tag/v0.1.0/docs/VALIDATION.md)
 
 ## Build
 
