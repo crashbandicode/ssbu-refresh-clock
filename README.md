@@ -4,7 +4,7 @@
 > (Claude, Codex and other coding agents) under the operator's direction and
 > review.
 
-An experimental Skyline plugin for Super Smash Bros. Ultimate 13.0.5 on a
+A Skyline plugin for Super Smash Bros. Ultimate 13.0.5 on a
 Switch set to 120 Hz docked output with a 60 FPS cap (through SaltyNX and
 FPSLocker). In that setup the game's clock counts 120 display refreshes a
 second, and the reported match timer ran about twice as fast. The plugin
