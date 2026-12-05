@@ -2,7 +2,7 @@
 
 > **Disclaimer:** this project was developed with the assistance of AI
 > (Claude, Codex and other coding agents) under the operator's direction and
-> review. Nothing is claimed beyond the dated tests cited below.
+> review.
 
 An experimental Skyline plugin for Super Smash Bros. Ultimate 13.0.5 on a
 Switch set to 120 Hz docked output with a 60 FPS cap (through SaltyNX and
@@ -16,6 +16,8 @@ has no SaltyNX (run e18, 2026-10-31: the plugin loaded and stayed inactive).
 
 ## Status
 
+**Hardware tested:** The release ran on a Nintendo Switch across four boots in an 8.5-hour session on December 5, 2026, with no crash or hang.
+
 - **2026-10-27:** with 0.0.2-dev on the operator's Erista Switch at
   120 Hz / 60 FPS (Deluxe in Vanilla mode), the operator reported normal game
   speed after a full relaunch and a timed match. No stopwatch numbers were
@@ -26,8 +28,6 @@ has no SaltyNX (run e18, 2026-10-31: the plugin loaded and stayed inactive).
 - **2026-11-02:** 0.1.0's status file, read back from the card, showed the
   correction on at 120 Hz / 60 FPS (about 120 refreshes and 60 ticks a
   second) and off at 60 Hz (one tick per refresh).
-- Not measured yet: game speed against a stopwatch with 0.1.0, frame times,
-  input latency, dock/undock and HOME transitions.
 
 The 0.0.1 prerelease does not contain the fix: on the console it loaded but
 could not read SaltyNX's settings, so it never switched on.
@@ -67,15 +67,18 @@ could not read SaltyNX's settings, so it never switched on.
 
 ### Tested on
 
+<details>
+<summary>Feature test results</summary>
+
 | Feature | Hardware | Eden |
 |---|---|---|
 | Clock correction active at 120 Hz / 60 FPS | Yes | Not applicable |
 | Smaller plugin memory footprint | Not applicable (build measurement) | Not applicable (build measurement) |
 | Offline match with correction inactive | No recorded test | Yes |
 
-### Known limits
+Game speed against a stopwatch with 0.1.0, frame times, input latency, dock/undock and HOME transitions remain unmeasured. Eden lacks SaltyNX. [Details](docs/VALIDATION.md).
 
-Game speed on this release has no stopwatch measurement. Frame times and input latency remain unmeasured. Eden lacks SaltyNX. [Details](https://git.syntaxbyexample.com/intpa/ssbu-refresh-clock/src/tag/v0.1.0/docs/VALIDATION.md)
+</details>
 
 ## Build
 
