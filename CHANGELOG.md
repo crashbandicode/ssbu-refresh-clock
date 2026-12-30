@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.1
+
+v0.1.1 (2026-12-29). Maintenance release: rebuilt with a repaired Switch toolchain. It fixes a memory error that could cause crashes; nothing else changed. Everything listed for v0.1.0 still applies. Tested in Eden, not yet on a Switch.
+
+[Downloads](https://git.syntaxbyexample.com/intpa/ssbu-refresh-clock/releases/tag/v0.1.1)
+
 ## v0.1.0
 
 [v0.1.0](https://git.syntaxbyexample.com/intpa/ssbu-refresh-clock/releases/tag/v0.1.0) (2026-10-31) corrects fast match timers for docked Erista Switch players using 120 Hz output at 60 FPS.
@@ -18,8 +24,8 @@
 ### What to copy
 
 1. Fully close Smash. Set up docked 120 Hz output and a 60 FPS cap first.
-2. Download [ssbu-refresh-clock-v0.1.0-sd.zip](https://git.syntaxbyexample.com/intpa/ssbu-refresh-clock/releases/download/v0.1.0/ssbu-refresh-clock-v0.1.0-sd.zip) and unzip it on your computer. Copy its `atmosphere` folder to the SD root, merging folders. Keep `README.txt` on your computer.
-3. Check that the plugin landed at `sd:/atmosphere/contents/01006A800016E000/romfs/skyline/plugins/libssbu_refresh_clock.nro`. The separate [libssbu_refresh_clock.nro](https://git.syntaxbyexample.com/intpa/ssbu-refresh-clock/releases/download/v0.1.0/libssbu_refresh_clock.nro) is the same plugin for manual installation at that path.
+2. Download [ssbu-refresh-clock-v0.1.1-sd.zip](https://git.syntaxbyexample.com/intpa/ssbu-refresh-clock/releases/download/v0.1.1/ssbu-refresh-clock-v0.1.1-sd.zip) and unzip it on your computer. Copy its `atmosphere` folder to the SD root, merging folders. Keep `README.txt` on your computer.
+3. Check that the plugin landed at `sd:/atmosphere/contents/01006A800016E000/romfs/skyline/plugins/libssbu_refresh_clock.nro`. The separate [libssbu_refresh_clock.nro](https://git.syntaxbyexample.com/intpa/ssbu-refresh-clock/releases/download/v0.1.1/libssbu_refresh_clock.nro) is the same plugin for manual installation at that path.
 4. Keep `manifest.json` and `SHA256SUMS.txt` on your computer. Relaunch Smash.
 
 **Update** — Close Smash and replace the existing `libssbu_refresh_clock.nro` at the same path. Keep other plugins.
